@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Landon Alexander</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Access-badge hero, one reading column, lockout-tag orange as the only accent. Interactive pieces: live scanner demo, count-up figures, lab filters, cloud explainers, lockdown bag cards. */
+:root{
+  --bg:#f2f4f6; --surface:#ffffff; --ink:#15202a; --muted:#566676; --line:#d4dbe2;
+  --accent:#c94a12; --accent-ink:#ffffff; --tint:#f7e3d8; --ok:#1f7a54; --ok-tint:#dcefe5; --bad:#a3322a; --bad-tint:#f6dedb;
+  --term:#0f151b; --term-ink:#d7e2ec; --term-dim:#7d8e9e;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f151b; --surface:#17202a; --ink:#e5ecf2; --muted:#93a3b2; --line:#2a3743;
+  --accent:#ff7a3d; --accent-ink:#1a0d05; --tint:#3a2216; --ok:#5cc596; --ok-tint:#18352a; --bad:#ff8a7f; --bad-tint:#3a1d1a;
+  --term:#0a0f14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#17202a; --ink:#e5ecf2; --muted:#93a3b2; --line:#2a3743;
+  --accent:#ff7a3d; --accent-ink:#1a0d05; --tint:#3a2216; --ok:#5cc596; --ok-tint:#18352a; --bad:#ff8a7f; --bad-tint:#3a1d1a;
+  --term:#0a0f14; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,38px);font-weight:800;font-stretch:80%;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.label{font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+
+/* Top nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.nav b{font-family:var(--display);font-weight:800;font-stretch:80%;text-transform:uppercase;letter-spacing:.02em;font-size:18px;white-space:nowrap}
+.nav b span{color:var(--accent)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;text-decoration:none;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-radius:5px;white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--surface)}
+.nav a.on{color:var(--accent)}
+
+/* Hero */
+.hero{padding-block:52px 44px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:900;font-stretch:72%;line-height:.88;text-transform:uppercase;letter-spacing:-.005em}
+.hero h1 span{color:var(--accent)}
+.roles{margin-top:16px;font:500 15px var(--mono);color:var(--muted);min-height:1.6em}
+.roles .cur{color:var(--accent)}
+.roles .caret{display:inline-block;width:8px;height:1.05em;background:var(--accent);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:clamp(17px,2vw,19px);max-width:56ch;margin-top:16px}
+.lede strong{font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--body);text-decoration:none;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{border-color:var(--accent)}
+
+/* Badge */
+.badge-wrap{perspective:900px;justify-self:end;width:100%;max-width:400px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(20,32,42,.45);transition:transform .15s ease-out;transform-style:preserve-3d}
+.badge-top{background:var(--accent);color:var(--accent-ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.slot{width:46px;height:8px;border-radius:4px;background:var(--bg);opacity:.9}
+.badge-body{padding:22px 20px 20px;display:grid;gap:14px}
+.badge-name{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:30px;text-transform:uppercase;line-height:1}
+.field{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;font-size:14.5px;border-top:1px dashed var(--line);padding-top:10px}
+.field dt{font:500 11.5px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field dd{margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--ok-tint);color:var(--ok);font:500 13px var(--mono);padding:4px 10px;border-radius:999px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.scanline{position:relative;height:34px;margin-top:4px;border-radius:2px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px);opacity:.75}
+.scanline::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.8;animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{to{left:100%}}
+
+/* Sections */
+section.block{padding-block:44px;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Numbers */
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fig b{display:block;font-family:var(--display);font-weight:900;font-stretch:75%;font-size:clamp(40px,6vw,58px);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.fig span{display:block;margin-top:8px;font-size:15px;color:var(--muted);max-width:24ch}
+
+/* Experience */
+.role{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px}
+.role h3{font-size:22px;font-weight:700;font-stretch:90%;line-height:1.15}
+.role .where{margin-top:8px;color:var(--muted);font-size:15px}
+.ext{display:inline-block;margin-top:12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--tint);color:var(--accent);padding:4px 9px;border-radius:4px}
+.role ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.role li::marker{color:var(--accent)}
+
+/* Terminal demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.demo p{max-width:52ch}
+.demo .note{margin-top:12px;font-size:14px;color:var(--muted)}
+.term{background:var(--term);color:var(--term-ink);border-radius:10px;border:1px solid var(--line);overflow:hidden;font:14px/1.7 var(--mono);box-shadow:0 18px 40px -26px rgba(0,0,0,.6)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #223040}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#3a4856}
+.term-bar span{margin-left:8px;color:var(--term-dim);font-size:12.5px}
+.term-body{padding:14px 16px;min-height:236px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term-body .p{color:#ff9a66}
+.term-body .open{color:#6fdca8}
+.term-body .closed{color:var(--term-dim)}
+.term-foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid #223040}
+.term-foot button{font:500 13px var(--mono);background:#1c2834;color:var(--term-ink);border:1px solid #2f3e4d;border-radius:5px;padding:7px 12px;cursor:pointer}
+.term-foot button.go{background:var(--accent);border-color:var(--accent);color:#1a0d05}
+.term-foot button:disabled{opacity:.5;cursor:default}
+
+/* Labs */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 13px var(--mono);letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.labs{display:grid}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;padding-block:22px;border-bottom:1px solid var(--line)}
+.lab[hidden]{display:none}
+.lab h3{font-size:23px;font-weight:700;font-stretch:88%;line-height:1.15}
+.lab p{grid-column:1/2;max-width:68ch}
+.lab .meta{grid-column:1/2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font:500 12px var(--mono);padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.lab .side{grid-column:2/3;grid-row:1/4;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.tag{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:4px;white-space:nowrap}
+.tag.done{background:var(--ok-tint);color:var(--ok)}
+.tag.next{background:var(--tint);color:var(--accent)}
+.lab a.repo{font:500 14px var(--body);color:var(--accent);text-decoration:none;white-space:nowrap}
+.lab a.repo:hover{text-decoration:underline}
+
+/* Cloud explainers */
+.cloud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:20px;font-weight:800;font-stretch:82%;text-transform:uppercase;line-height:1.1}
+.card .sub{font-size:14.5px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:flex-start}
+.seg button{font:500 12.5px var(--mono);padding:6px 10px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.flow{display:grid;gap:8px;font:13.5px/1.45 var(--mono)}
+.flow div{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:6px;background:var(--bg)}
+.flow .ok{color:var(--ok)}
+.flow .no{color:var(--bad)}
+.servers{display:flex;flex-wrap:wrap;gap:6px;min-height:72px;align-content:flex-start}
+.srv{width:44px;height:30px;border-radius:5px;background:var(--ok-tint);border:1px solid var(--ok);display:grid;place-items:center;font:500 11px var(--mono);color:var(--ok);animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.load{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.load i{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+.loadtxt{font:500 13px var(--mono);color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.steps button{font:500 13px var(--mono);padding:8px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.steps button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tfout{font:13px/1.55 var(--mono);background:var(--term);color:var(--term-ink);border-radius:6px;padding:10px 12px;min-height:110px;white-space:pre-wrap}
+.tfout .add{color:#6fdca8}
+
+/* Lockdown bag */
+.aaa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:30px}
+.aaa div{border-top:3px solid var(--accent);padding-top:12px}
+.aaa h3{font-size:20px;font-weight:800;font-stretch:80%;text-transform:uppercase}
+.aaa p{color:var(--muted);font-size:15px;margin-top:6px}
+.bag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ctl{position:relative;min-height:118px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:14px;cursor:pointer;font:inherit}
+.ctl .k{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ctl .t{display:block;margin-top:6px;font-weight:600;font-size:15.5px;line-height:1.3}
+.ctl .s{display:none;margin-top:6px;font-size:14.5px;line-height:1.4}
+.ctl[aria-expanded="true"]{background:var(--tint);border-color:var(--accent)}
+.ctl[aria-expanded="true"] .t{display:none}
+.ctl[aria-expanded="true"] .s{display:block}
+.ctl[aria-expanded="true"] .k{color:var(--accent)}
+.hint{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+.skills h3{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.skills p{font-size:15.5px}
+
+/* About + contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.two ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.two li::marker{color:var(--accent)}
+.contact{display:grid;gap:14px}
+.email-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.email{font:500 16px var(--mono);user-select:all;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.copied{font:500 13px var(--mono);color:var(--ok)}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  .cloud{grid-template-columns:minmax(0,1fr)}
+  .bag{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:36px}
+  .badge-wrap{justify-self:start}
+  .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .role,.two,.skills,.demo{grid-template-columns:minmax(0,1fr)}
+  .aaa{grid-template-columns:minmax(0,1fr)}
+  .lab{grid-template-columns:minmax(0,1fr)}
+  .lab .side{grid-column:1/2;grid-row:auto;flex-direction:row;align-items:center}
+  .nav b{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <b>Landon <span>Alexander</span></b>
+    <ul>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#exp">Experience</a></li>
+      <li><a href="#watchdog">Watchdog</a></li>
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#cloud">Cloud</a></li>
+      <li><a href="#how">How I build</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="label">Identity and Access Management | Detection Engineering | Cloud Security</p>
+      <h1 style="margin-top:14px">Landon <span>Alexander</span></h1>
+      <p class="roles" aria-live="off">&gt; <span class="cur" id="role">IAM Analyst</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lede">Cybersecurity intern in critical infrastructure, extended for an additional year based on performance. I review access for 700+ users, build detection rules that catch real activity, and write my own security tools in Python. Every lab follows the same rule: plan it first, lock it down, then <strong>prove every control works</strong> with logs and evidence.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/landonalexander920" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/landon-alexander-65687a253" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="badge-wrap">
+      <aside class="badge" id="badge" aria-label="Profile summary">
+        <div class="badge-top"><span>Access badge</span><span class="slot" aria-hidden="true"></span></div>
+        <div class="badge-body">
+          <div class="badge-name">Landon Alexander</div>
+          <dl style="margin:0;display:grid;gap:10px">
+            <div class="field"><dt>Role</dt><dd>Cybersecurity Intern, IAM and GRC</dd></div>
+            <div class="field"><dt>School</dt><dd>Frostburg State, B.S. Cybersecurity and Information Assurance, 2027</dd></div>
+            <div class="field"><dt>Access</dt><dd>Okta, Entra ID, Active Directory, Keycloak, EDR and SIEM, AWS, Python</dd></div>
+            <div class="field"><dt>Honors</dt><dd>Upsilon Pi Epsilon, Dean's List</dd></div>
+            <div class="field"><dt>Status</dt><dd><span class="status">Open to 2027 internships and full-time roles</span></dd></div>
+          </dl>
+          <div class="scanline" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <section class="block reveal" aria-labelledby="impact">
+    <div class="sec-head"><h2 id="impact">By the numbers</h2><span class="label">From my internship</span></div>
+    <div class="figures">
+      <div class="fig"><b data-count="700" data-suffix="+">700+</b><span>users covered by my recurring access reviews</span></div>
+      <div class="fig"><b data-count="200" data-suffix="+">200+</b><span>devices audited for compliance</span></div>
+      <div class="fig"><b data-count="100" data-suffix="+">100+</b><span>CVEs remediated from vulnerability scans</span></div>
+      <div class="fig"><b data-count="3.75" data-dec="2">3.75</b><span>GPA, 4.0 in major, Dean's List</span></div>
+    </div>
+  </section>
+
+  <section class="block reveal" aria-labelledby="exp">
+    <div class="sec-head"><h2 id="exp">Experience</h2><span class="label">June 2026 to present</span></div>
+    <div class="role">
+      <div>
+        <h3>Cybersecurity Intern, Identity and Access Management and GRC</h3>
+        <p class="where">A critical infrastructure organization. Name and internal systems left out on purpose to protect their security.</p>
+        <span class="ext">Extended 1 additional year on performance</span>
+        <p class="where" style="margin-top:14px">I work hands-on with industry-leading EDR, SIEM, identity, and endpoint management platforms. <a href="#contact" style="color:var(--accent);font-weight:600">Ask me about the specific tools I use.</a></p>
+      </div>
+      <ul>
+        <li>Conduct recurring user access reviews across 700+ users, flagging excessive and privileged access to enforce least privilege and separation of duties.</li>
+        <li>Built a custom EDR detection rule, mapped to MITRE ATT&amp;CK, that has caught real detections in a production environment.</li>
+        <li>Migrated detection rules between security platforms, translating existing logic so detection coverage carried over.</li>
+        <li>Monitor endpoint and security alerts daily across EDR and SIEM tools.</li>
+        <li>Remediated 100+ CVEs from vulnerability scans by tracing affected software on each server and upgrading it to the patched version.</li>
+        <li>Audited 200+ devices for compliance in endpoint management.</li>
+        <li>Administer user accounts, security groups, and policies in directory services.</li>
+        <li>Built a vendor risk management program from scratch, assessing third-party risk against NIST CSF.</li>
+        <li>Found a certificate tracking gap and proposed an expiry monitoring process.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block reveal" aria-labelledby="watchdog">
+    <div class="sec-head"><h2 id="watchdog">Network Watchdog</h2><span class="label">My Python tool, live demo</span></div>
+    <div class="demo">
+      <div>
+        <p>A home network security tool I'm building in Python, one stage at a time. Stage 1 is a TCP port scanner built with the socket library. It knocks on SSH, HTTP, HTTPS, and 8000, waits half a second per port, and reads the <code>connect_ex</code> result: 0 means the door opened.</p>
+        <p style="margin-top:12px">Next stage sweeps the whole subnet for devices and sends a Discord alert the moment something unknown joins.</p>
+        <p class="note">This demo replays what the scanner prints, against a documentation-only address. It doesn't scan anything from your browser.</p>
+        <div class="actions" style="margin-top:16px"><a class="btn" href="https://github.com/landonalexander920/network-watchdog" target="_blank" rel="noopener">View the code on GitHub</a></div>
+      </div>
+      <div class="term" aria-label="Scanner demo">
+        <div class="term-bar"><i></i><i></i><i></i><span>scanner.py</span></div>
+        <div class="term-body" id="termOut" aria-live="polite"><span class="p">$</span> python3 scanner.py</div>
+        <div class="term-foot">
+          <button class="go" id="runScan" type="button">Run scan</button>
+          <button id="hostWeb" type="button" aria-pressed="true">Target: web server</button>
+          <button id="hostLocked" type="button" aria-pressed="false">Target: locked-down host</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal" aria-labelledby="labs">
+    <div class="sec-head"><h2 id="labs">Labs and tools</h2>
+      <div class="filters" role="group" aria-label="Filter labs">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="iam" aria-pressed="false">Identity</button>
+        <button type="button" data-f="det" aria-pressed="false">Detection</button>
+        <button type="button" data-f="cloud" aria-pressed="false">Cloud</button>
+        <button type="button" data-f="code" aria-pressed="false">Code</button>
+      </div>
+    </div>
+    <div class="labs">
+      <article class="lab" data-cat="code det">
+        <h3>Network Watchdog</h3>
+        <p>TCP port scanner in Python with the socket library, growing into subnet-wide device discovery with real-time Discord alerts.</p>
+        <div class="meta"><span class="chip">Python</span><span class="chip">Sockets</span><span class="chip">TCP/IP</span></div>
+        <div class="side"><span class="tag next">Stage 1 done</span><a class="repo" href="https://github.com/landonalexander920/network-watchdog" target="_blank" rel="noopener">View repo</a></div>
+      </article>
+      <article class="lab" data-cat="iam">
+        <h3>SpyTech Identity Rollout, Part 1</h3>
+        <p>Sign-in security for a made-up 5-department company. MFA for every user with no grace period, password lockout and breached-credential checks, short sessions, and System Log evidence that it all works, including a failed sign-in I caught.</p>
+        <div class="meta"><span class="chip">Okta</span><span class="chip">MFA</span><span class="chip">AAA framework</span><span class="chip">Audit logs</span></div>
+        <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/IAM-labs" target="_blank" rel="noopener">View write-up</a></div>
+      </article>
+      <article class="lab" data-cat="cloud">
+        <h3>AWS EC2 Web Server</h3>
+        <p>Launched a server in AWS, connected with an SSH key pair, opened only the two inbound ports it needs, patched before installing anything, and deployed Nginx. Verified the service and listening port instead of trusting the install.</p>
+        <div class="meta"><span class="chip">AWS EC2</span><span class="chip">Security groups</span><span class="chip">Linux CLI</span><span class="chip">Nginx</span></div>
+        <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/aws-cloud-security-labs" target="_blank" rel="noopener">View write-up</a></div>
+      </article>
+      <article class="lab" data-cat="iam">
+        <h3>Keycloak Identity Provider and User Lifecycle</h3>
+        <p>Ran my own identity provider in Docker and worked a full joiner, mover, leaver ticket cycle, including an urgent termination. Captured login traffic in Wireshark to show why credentials need HTTPS.</p>
+        <div class="meta"><span class="chip">Keycloak</span><span class="chip">Docker</span><span class="chip">OIDC SSO</span><span class="chip">Wireshark</span></div>
+        <div class="side"><span class="tag done">Done</span></div>
+      </article>
+      <article class="lab" data-cat="det">
+        <h3>Threat Investigations</h3>
+        <p>Worked CyberDefenders cases (Tomcat Takeover, PoisonedCredentials, WebStrike), rebuilding each attack from packet captures: how they got in, what credentials they took, the web shell, and what left the network.</p>
+        <div class="meta"><span class="chip">Wireshark</span><span class="chip">Network forensics</span><span class="chip">MITRE ATT&amp;CK</span></div>
+        <div class="side"><span class="tag done">Done</span></div>
+      </article>
+      <article class="lab" data-cat="iam">
+        <h3>Linux Role-Based Access Control</h3>
+        <p>Users, groups, and permissions on Linux, tested so each role reaches only what it needs.</p>
+        <div class="meta"><span class="chip">Ubuntu</span><span class="chip">RBAC</span><span class="chip">Least privilege</span></div>
+        <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/linux-iam-rbac-lab" target="_blank" rel="noopener">View repo</a></div>
+      </article>
+      <article class="lab" data-cat="code">
+        <h3>Mac Automation</h3>
+        <p>Scripts that automate my own machine, built with a plan and apply preview so every change shows up before it runs. AI helps me draft, and I security-review every line before it touches my system.</p>
+        <div class="meta"><span class="chip">zsh</span><span class="chip">Git</span><span class="chip">Code review</span></div>
+        <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/mac-automation" target="_blank" rel="noopener">View repo</a></div>
+      </article>
+      <article class="lab" data-cat="iam">
+        <h3>SpyTech Part 2: Authorization</h3>
+        <p>Apps assigned by department with SAML single sign-on, and handling an access request that asks for far more than the job needs.</p>
+        <div class="meta"><span class="chip">Okta</span><span class="chip">SAML</span><span class="chip">Least privilege</span></div>
+        <div class="side"><span class="tag next">In progress</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block reveal" aria-labelledby="cloud">
+    <div class="sec-head"><h2 id="cloud">Cloud, explained</h2><span class="label">Tap through how I think about it</span></div>
+    <div class="cloud">
+      <div class="card">
+        <h3>Stateful vs stateless</h3>
+        <p class="sub">A request goes out on port 443. Does the reply get back in?</p>
+        <div class="seg" role="group" aria-label="Firewall type">
+          <button type="button" data-fw="sg" aria-pressed="true">Security group</button>
+          <button type="button" data-fw="nacl" aria-pressed="false">Network ACL</button>
+        </div>
+        <div class="flow" id="fwFlow" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3>Horizontal scaling</h3>
+        <p class="sub">When traffic spikes, add more servers instead of a bigger one. That's how the cloud stays fast and agile.</p>
+        <div class="seg" role="group" aria-label="Traffic level">
+          <button type="button" data-load="1" aria-pressed="true">Quiet</button>
+          <button type="button" data-load="2" aria-pressed="false">Busy</button>
+          <button type="button" data-load="3" aria-pressed="false">Spike</button>
+        </div>
+        <div class="servers" id="servers" aria-live="polite"></div>
+        <div class="load"><i id="loadBar" style="width:20%"></i></div>
+        <div class="loadtxt" id="loadTxt"></div>
+      </div>
+      <div class="card">
+        <h3>Terraform workflow</h3>
+        <p class="sub">Infrastructure as code: set up, preview, then build. Nothing changes until I've seen the plan.</p>
+        <div class="steps" role="group" aria-label="Terraform step">
+          <button type="button" data-tf="init" aria-pressed="true">init</button>
+          <button type="button" data-tf="plan" aria-pressed="false">plan</button>
+          <button type="button" data-tf="apply" aria-pressed="false">apply</button>
+        </div>
+        <div class="tfout" id="tfOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal" aria-labelledby="how">
+    <div class="sec-head"><h2 id="how">How I build</h2><span class="label">My lockdown bag</span></div>
+    <div class="aaa">
+      <div><h3>Authentication</h3><p>Who are you? Passwords with lockout, MFA for everyone, passkeys, single sign-on.</p></div>
+      <div><h3>Authorization</h3><p>What can you get into? Access by role, least privilege, disable people who leave instead of deleting them.</p></div>
+      <div><h3>Accounting</h3><p>What did you do? Logs of sign-ins, failures, and admin changes I can answer an auditor from.</p></div>
+    </div>
+    <div class="bag" id="bag">
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">MFA for everyone</span><span class="s">Stops a stolen password from being enough to get in.</span></button>
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">Password rules and lockout</span><span class="s">Stops weak passwords and endless guessing.</span></button>
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">Session limits</span><span class="s">Stops a stolen session from working forever.</span></button>
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">Groups by role</span><span class="s">Stops people getting access their job doesn't need.</span></button>
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">Disable, don't delete</span><span class="s">Keeps the records audits need when someone leaves.</span></button>
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">Extra MFA for admin changes</span><span class="s">Stops a hijacked admin session from changing security settings.</span></button>
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">Only the ports a server needs</span><span class="s">Closes the extra doors into the server.</span></button>
+      <button class="ctl" type="button" aria-expanded="false"><span class="k">Control</span><span class="t">Log sign-ins and admin changes</span><span class="s">So I always know what happened, and when.</span></button>
+    </div>
+    <p class="hint">Tap a control to see what it stops.</p>
+  </section>
+
+  <section class="block reveal" aria-labelledby="skills">
+    <div class="sec-head"><h2 id="skills">Skills</h2></div>
+    <div class="skills">
+      <div><h3>Identity and access</h3><p>Okta, Microsoft Entra ID, Active Directory, Keycloak, MFA, SSO, SAML, OIDC, OAuth 2.0, RBAC, least privilege, separation of duties, access reviews</p></div>
+      <div><h3>Cloud security</h3><p>AWS EC2, security groups, inbound and outbound rules, stateful vs stateless filtering, horizontal scaling, scalability and agility, Terraform (init, plan, apply), SSH key pairs, Zero Trust principles, TLS and PKI basics, OpenSSL</p></div>
+      <div><h3>Security operations</h3><p>EDR, SIEM, custom detection rules, MITRE ATT&amp;CK, Splunk SPL, vulnerability and patch management, Wireshark, audit logging</p></div>
+      <div><h3>Scripting and automation</h3><p>Python, socket programming, PowerShell, zsh and Bash, Terraform, Git and GitHub, AI-assisted workflows with security review</p></div>
+      <div><h3>Systems and governance</h3><p>Linux, Windows Server, Docker, Microsoft 365, NIST CSF, NIST 800-171, vendor risk</p></div>
+    </div>
+  </section>
+
+  <section class="block reveal" aria-labelledby="about">
+    <div class="two">
+      <div>
+        <div class="sec-head"><h2 id="about">Off the keyboard</h2></div>
+        <ul>
+          <li>Elected to Upsilon Pi Epsilon, the international computing honor society</li>
+          <li>President, FSU Cybersecurity Club</li>
+          <li>Team Captain, ZeroDay Squad, CTF competition on the US Cyber Range</li>
+          <li>Student-athlete, FSU Football, Second Team All-MEC punt returner</li>
+          <li>Certifications: Foundations of Cybersecurity (Google via Coursera), SIEM and Splunk (Coursera)</li>
+        </ul>
+      </div>
+      <div class="contact" id="contact">
+        <div class="sec-head" style="margin-bottom:0"><h2>Contact</h2></div>
+        <p>Open to 2027 internships and full-time roles in IAM, security engineering, and cloud security. Based in Pittsburgh, PA, and open to relocating.</p>
+        <p>Want to know which EDR, SIEM, and identity platforms I work with day to day? Reach out and I'm happy to walk you through them in a conversation.</p>
+        <div class="email-row">
+          <span class="email" id="email">landonalexander920@gmail.com</span>
+          <button class="btn" id="copy" type="button">Copy email</button>
+          <span class="copied" id="copied" aria-live="polite"></span>
+        </div>
+        <div class="actions" style="margin-top:4px">
+          <a class="btn" href="https://linkedin.com/in/landon-alexander-65687a253" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/landonalexander920" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Landon Alexander. All labs run in my own personal environments with made-up companies and users. Work experience is described in general terms to protect my employer's security.</footer>
+</div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Rotating role line */
+  var roles=['IAM Analyst','Security Engineer','Detection Engineer','Cloud Security'];
+  var roleEl=document.getElementById('role'), ri=0;
+  if(!reduce){
+    var type=function(word,done){var i=0;(function step(){roleEl.textContent=word.slice(0,i);if(i++<word.length){setTimeout(step,55);}else{setTimeout(done,1600);}})();};
+    var erase=function(done){var w=roleEl.textContent;(function step(){w=w.slice(0,-1);roleEl.textContent=w;if(w.length){setTimeout(step,30);}else{done();}})();};
+    var loop=function(){ri=(ri+1)%roles.length;erase(function(){type(roles[ri],loop);});};
+    setTimeout(loop,1800);
+  }
+
+  /* Badge tilt */
+  var badge=document.getElementById('badge');
+  if(!reduce&&window.matchMedia('(hover:hover)').matches){
+    badge.addEventListener('mousemove',function(e){var r=badge.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;badge.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)';});
+    badge.addEventListener('mouseleave',function(){badge.style.transform='';});
+  }
+
+  /* Reveal + count-up */
+  var counted=false;
+  function countUp(){
+    if(counted)return;counted=true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||'0',10),suf=el.dataset.suffix||'';
+      if(reduce){return;}
+      var t0=null,dur=1200;
+      function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1);var v=end*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec)+(p===1?suf:'');if(p<1)requestAnimationFrame(f);}
+      requestAnimationFrame(f);
+    });
+  }
+  var blocks=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('[data-count]'))countUp();io.unobserve(e.target);}});},{threshold:.12});
+    blocks.forEach(function(b){io.observe(b);});
+  }else{blocks.forEach(function(b){b.classList.add('in');});countUp();}
+
+  /* Active nav link */
+  var links=document.querySelectorAll('.nav a');
+  if('IntersectionObserver' in window){
+    var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+    var navIo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)navIo.observe(el);});
+  }
+
+  /* Scanner demo */
+  var out=document.getElementById('termOut'),run=document.getElementById('runScan');
+  var hWeb=document.getElementById('hostWeb'),hLock=document.getElementById('hostLocked');
+  var target='web', busy=false;
+  var results={web:{22:1,80:1,443:1,8000:0},locked:{22:1,80:0,443:0,8000:0}};
+  function setHost(t){target=t;hWeb.setAttribute('aria-pressed',t==='web');hLock.setAttribute('aria-pressed',t==='locked');}
+  hWeb.addEventListener('click',function(){if(!busy)setHost('web');});
+  hLock.addEventListener('click',function(){if(!busy)setHost('locked');});
+  function line(html){out.insertAdjacentHTML('beforeend','\n'+html);}
+  run.addEventListener('click',function(){
+    if(busy)return;busy=true;run.disabled=true;
+    var ip=target==='web'?'192.0.2.10':'192.0.2.20';
+    out.innerHTML='<span class="p">$</span> python3 scanner.py';
+    var steps=[function(){line('Enter IP to scan: '+ip);}];
+    [22,80,443,8000].forEach(function(p){steps.push(function(){var o=results[target][p];line(o?'<span class="open">[OPEN]   Port '+p+'</span>':'<span class="closed">[closed] Port '+p+'</span>');});});
+    steps.push(function(){var n=0;[22,80,443,8000].forEach(function(p){n+=results[target][p];});line('<span class="closed"># '+n+' of 4 ports answered. '+(target==='web'?'Port 22 open to the world is the first thing I would lock down.':'Only SSH answers. That is a tight host.')+'</span>');});
+    var i=0;(function next(){if(i<steps.length){steps[i++]();setTimeout(next,reduce?0:(i===1?400:520));}else{busy=false;run.disabled=false;}})();
+  });
+
+  /* Lab filters */
+  var fbtns=document.querySelectorAll('.filters button'),labs=document.querySelectorAll('.lab');
+  fbtns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    labs.forEach(function(l){l.hidden=!(f==='all'||l.dataset.cat.split(' ').indexOf(f)>-1);});
+  });});
+
+  /* Stateful vs stateless */
+  var fwFlow=document.getElementById('fwFlow'),fwBtns=document.querySelectorAll('[data-fw]');
+  var fw={
+    sg:['<span>1.</span><span>Outbound rule allows 443 to the web</span>','<span class="ok">2.</span><span class="ok">Reply comes back automatically. The security group remembers the connection (stateful).</span>','<span>3.</span><span>Inbound rules only need to cover new connections, like SSH from my IP.</span>'],
+    nacl:['<span>1.</span><span>Outbound rule allows 443 to the web</span>','<span class="no">2.</span><span class="no">Reply is blocked unless an inbound rule allows the return ports (1024 to 65535). A network ACL checks every packet on its own (stateless).</span>','<span>3.</span><span>So with a NACL, I write rules for both directions.</span>']
+  };
+  function showFw(k){fwBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.fw===k);});fwFlow.innerHTML=fw[k].map(function(r){return '<div>'+r+'</div>';}).join('');}
+  fwBtns.forEach(function(b){b.addEventListener('click',function(){showFw(b.dataset.fw);});});
+  showFw('sg');
+
+  /* Horizontal scaling */
+  var srv=document.getElementById('servers'),bar=document.getElementById('loadBar'),ltxt=document.getElementById('loadTxt'),lb=document.querySelectorAll('[data-load]');
+  var lv={1:{n:2,w:20,t:'2 servers, traffic is light'},2:{n:4,w:55,t:'Traffic climbs, scale out to 4 servers'},3:{n:8,w:90,t:'Spike hits, scale out to 8. Each server stays healthy'}};
+  function showLoad(k){lb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.load===String(k));});var c=lv[k];srv.innerHTML='';for(var i=1;i<=c.n;i++){srv.insertAdjacentHTML('beforeend','<span class="srv">web'+i+'</span>');}bar.style.width=c.w+'%';ltxt.textContent=c.t;}
+  lb.forEach(function(b){b.addEventListener('click',function(){showLoad(b.dataset.load);});});
+  showLoad(1);
+
+  /* Terraform */
+  var tf=document.getElementById('tfOut'),tb=document.querySelectorAll('[data-tf]');
+  var tfs={
+    init:'$ terraform init\nDownloads the AWS provider and sets up\nthe working folder. Run once per project.',
+    plan:'$ terraform plan\n<span class="add">+ aws_instance.web</span>\n<span class="add">+ aws_security_group.web_sg</span>\nPlan: 2 to add, 0 to change, 0 to destroy.\nA preview. Nothing is built yet.',
+    apply:'$ terraform apply\nShows the plan again and waits for "yes".\nThen builds exactly what the plan said.\nApply complete! Resources: 2 added.'
+  };
+  function showTf(k){tb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tf===k);});tf.innerHTML=tfs[k];}
+  tb.forEach(function(b){b.addEventListener('click',function(){showTf(b.dataset.tf);});});
+  showTf('init');
+
+  /* Lockdown bag cards */
+  document.querySelectorAll('.ctl').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true');});});
+
+  /* Copy email */
+  var btn=document.getElementById('copy'),cp=document.getElementById('copied'),el=document.getElementById('email');
+  btn.addEventListener('click',function(){
+    var text=el.textContent.trim();
+    function selectIt(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selected, press Cmd+C';}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cp.textContent='Copied';},selectIt);}else{selectIt();}}catch(e){selectIt();}
+  });
+})();
+</script>
+</body>
+</html>
