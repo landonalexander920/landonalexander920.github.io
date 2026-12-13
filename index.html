@@ -247,7 +247,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
           <div class="badge-name">Landon Alexander</div>
           <dl style="margin:0;display:grid;gap:10px">
             <div class="field"><dt>Role</dt><dd>Cybersecurity Intern, IAM and GRC</dd></div>
-            <div class="field"><dt>School</dt><dd>Frostburg State, B.S. Cybersecurity and Information Assurance, 2027</dd></div>
+            <div class="field"><dt>School</dt><dd>Frostburg State, B.S. Cybersecurity and Information Assurance, May 2027</dd></div>
             <div class="field"><dt>Access</dt><dd>Okta, Entra ID, Active Directory, Keycloak, EDR and SIEM, AWS, Python</dd></div>
             <div class="field"><dt>Honors</dt><dd>Upsilon Pi Epsilon, Dean's List</dd></div>
             <div class="field"><dt>Status</dt><dd><span class="status">Open to 2027 internships and full-time roles</span></dd></div>
@@ -263,8 +263,8 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
     <div class="figures">
       <div class="fig"><b data-count="700" data-suffix="+">700+</b><span>users covered by my recurring access reviews</span></div>
       <div class="fig"><b data-count="200" data-suffix="+">200+</b><span>devices audited for compliance</span></div>
-      <div class="fig"><b data-count="8">8</b><span>labs and tools built and documented on my own time</span></div>
-      <div class="fig"><b data-count="3.75" data-dec="2">3.75</b><span>GPA, 4.0 in major, Dean's List</span></div>
+      <div class="fig"><b data-count="11">11</b><span>labs and tools built and documented on my own time</span></div>
+      <div class="fig"><b data-count="3.5" data-dec="1">3.5</b><span>GPA, Dean's List</span></div>
     </div>
   </section>
 
@@ -333,6 +333,24 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
         <p>Sign-in security for a made-up 5-department company. MFA for every user with no grace period, password lockout and breached-credential checks, short sessions, and System Log evidence that it all works, including a failed sign-in I caught.</p>
         <div class="meta"><span class="chip">Okta</span><span class="chip">MFA</span><span class="chip">AAA framework</span><span class="chip">Audit logs</span></div>
         <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/IAM-labs" target="_blank" rel="noopener">View write-up</a></div>
+      </article>
+      <article class="lab" data-cat="iam">
+        <h3>Active Directory Identity and Access Control</h3>
+        <p>Built a Windows domain for a made-up pharmacy, then locked it down by role. Tiered password and lockout rules by privilege level (admins lock after 2 bad tries, managers after 4), local admin rights for managers only, and RDP limited to admins. Then I audited 9 of my own controls, proved what held up, and fixed and retested a real weakness.</p>
+        <div class="meta"><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">Group Policy</span><span class="chip">Least privilege</span></div>
+        <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/ad-identity-access-control-lab" target="_blank" rel="noopener">View write-up</a></div>
+      </article>
+      <article class="lab" data-cat="iam">
+        <h3>SpyTech in Microsoft Entra ID, Part 1</h3>
+        <p>Rebuilt my Okta company in Entra ID. Department groups, one employee by hand and the rest in bulk from a CSV, and least privilege admin roles. Then I signed in as the help desk user to test it: password reset allowed on regular staff, denied on admins.</p>
+        <div class="meta"><span class="chip">Entra ID</span><span class="chip">Bulk provisioning</span><span class="chip">Admin roles</span><span class="chip">Least privilege</span></div>
+        <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/IAM-labs/tree/main/entra-spytech-part1-foundation" target="_blank" rel="noopener">View write-up</a></div>
+      </article>
+      <article class="lab" data-cat="iam">
+        <h3>Windows 11 Account Lockout</h3>
+        <p>Set a lockout policy on a Windows 11 VM, locked a test account on purpose, then unlocked it the way a help desk or IAM admin would, and compared it to the same control in Okta.</p>
+        <div class="meta"><span class="chip">Windows 11</span><span class="chip">secpol.msc</span><span class="chip">Account lockout</span></div>
+        <div class="side"><span class="tag done">Done</span><a class="repo" href="https://github.com/landonalexander920/IAM-labs/tree/main/windows-account-lockout" target="_blank" rel="noopener">View write-up</a></div>
       </article>
       <article class="lab" data-cat="cloud">
         <h3>AWS EC2 Web Server</h3>
@@ -447,10 +465,10 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
         <div class="sec-head"><h2 id="about">Off the keyboard</h2></div>
         <ul>
           <li>Elected to Upsilon Pi Epsilon, the international computing honor society</li>
-          <li>President, FSU Cybersecurity Club</li>
+          <li>Former President, FSU Cybersecurity Club</li>
           <li>Team Captain, ZeroDay Squad, CTF competition on the US Cyber Range</li>
           <li>Student-athlete, FSU Football, Second Team All-MEC punt returner</li>
-          <li>Certifications: Foundations of Cybersecurity (Google via Coursera), SIEM and Splunk (Coursera)</li>
+          <li>Certifications: CompTIA Security+ (in progress), Foundations of Cybersecurity (Google via Coursera), SIEM and Splunk (Coursera)</li>
         </ul>
       </div>
       <div class="contact" id="contact">
